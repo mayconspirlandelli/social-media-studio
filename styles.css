@@ -62,7 +62,7 @@ button.small{padding:7px 10px;font-size:12px;justify-self:start}
 .artboard .title{margin:0;font-weight:600;text-transform:uppercase;letter-spacing:.09em;line-height:1.27;overflow-wrap:anywhere}
 
 /* Notícia */
-.t-noticia .photos{position:absolute;left:0;top:0;width:100%;padding-top:30px;display:flex;flex-direction:column;gap:6px;background:#1d467d}
+.t-noticia .photos{position:absolute;left:0;top:0;width:100%;display:flex;flex-direction:column;gap:6px;background:#1d467d}
 .t-noticia .prow{flex:1;display:flex;gap:6px;min-height:0}
 .t-noticia .pcell{flex:1;min-width:0;background-size:cover;background-position:center;background-repeat:no-repeat;cursor:grab;touch-action:none}
 .t-noticia .pcell.sel{outline:5px solid #ffd400;outline-offset:-5px}
