@@ -28,4 +28,4 @@ O design usa **Canva Sans**, fonte proprietária que não acompanha o projeto. C
 - As cores foram amostradas dos exemplos; validar com o manual de identidade visual.
 - A decoração de hexágonos do template Curso é uma aproximação em SVG, não a arte original.
 - Os ícones do template Curso são aproximações; substitua pelos oficiais se existirem.
-- Stories: o rodapé foi elevado para respeitar a margem inferior de 230 px; ajuste se preferir colado na borda.
+- Stories (Notícia): rodapé com 1/3 da altura e fotos com 2/3, colado na borda (sem a margem de segurança inferior de 230 px). No template Curso o rodapé continua elevado 230 px.

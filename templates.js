@@ -97,19 +97,18 @@ const noticia = {
   render(d, f) {
     const story = f.id === 'story';
     const art = 317;                              // altura da arte do rodapé (assets/base/rodape-noticia.png)
-    const footerH = story ? 260 + art + 230 : art; // Stories: título acima da arte + margem de segurança abaixo
+    const footerH = story ? Math.round(f.h / 3) : art; // Stories: rodapé = 1/3 da altura (fotos = 2/3), título acima da arte
     const photoH = f.h - footerH;
-    const titleBox = story ? 'left:120px;width:840px;top:0;height:260px' : 'left:195px;width:425px;top:0;height:100%';
+    const titleBox = story ? `left:90px;width:900px;top:0;height:${footerH - art}px` : 'left:195px;width:425px;top:0;height:100%';
     return `
     <div class="t-noticia" style="background:${C.footer}">
       <div class="photos" style="height:${photoH}px">${photoGridHtml(d.photos || [], story)}</div>
       <div class="tag" style="top:${story ? 200 : 32}px">${esc(d.tag)}</div>
       <div class="footer" style="height:${footerH}px">
-        <img class="art" src="${ASSETS.footerNoticia}" style="bottom:${story ? 230 : 0}px" alt="">
-        ${story ? '<div class="tab-ext" style="height:231px"></div>' : ''}
-        <img class="logo-orig" src="${ASSETS.logoWhite}" style="bottom:${(story ? 230 : 0) + 16}px" alt="INF UFG">
+        <img class="art" src="${ASSETS.footerNoticia}" style="bottom:0" alt="">
+        <img class="logo-orig" src="${ASSETS.logoWhite}" style="bottom:16px" alt="INF UFG">
         <div class="title-box" style="${titleBox}">
-          <h2 class="title" data-fit="${story ? 240 : 215}" style="font-size:${story ? 50 : 29}px">${withBreaks(d.title || 'TÍTULO DA PUBLICAÇÃO')}</h2>
+          <h2 class="title" data-fit="${story ? footerH - art - 40 : 215}" style="font-size:${story ? 50 : 29}px">${withBreaks(d.title || 'TÍTULO DA PUBLICAÇÃO')}</h2>
         </div>
       </div>
     </div>`;
