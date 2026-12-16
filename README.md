@@ -1,0 +1,30 @@
+# Social Media Studio
+Editor de posts institucionais (INF/UFG) para redes sociais, baseado em templates, em HTML, CSS e JavaScript puros.
+
+## Executar
+Abra `index.html` em um navegador moderno. Requer internet para carregar o html2canvas e a fonte Montserrat (CDN).
+
+## Funcionalidades
+- Seletor de templates: **Notícia INF** (grade de 1 a 8 fotos) e **Curso / Evento INF** (foto em hexágono, QR code, horário, data, local).
+- Formatos: Feed 4:5 (1080×1350), Feed 1:1 (1080×1080) e Stories 9:16 (1080×1920), com guias de área segura para Stories.
+- Fotos com remoção e reordenação; etiqueta editável com sugestões.
+- Exportação PNG do formato atual ou de todos os formatos de uma vez (sempre 1080 px de largura).
+
+## Estrutura
+- `templates.js` — definição dos templates (campos + função `render`). **Para criar um template novo, adicione um objeto em `TEMPLATES`.**
+- `app.js` — painel de campos, preview escalado, exportação.
+- `styles.css` — interface do editor e estilos dos templates (em px reais de 1080).
+- `assets/base/rodape-noticia.png` — arte do rodapé, recortada de `assets/templates/template.png`.
+- `assets/logos/` — logos oficiais. `assets/templates/` — template-base de referência.
+- `assets/assets.js` — **gerado**: logos e rodapé em base64. Necessário porque, abrindo via `file://`, imagens locais impedem a exportação.
+
+Após trocar qualquer logo ou a arte do rodapé, rode: `node tools/build-assets.js`.
+
+## Tipografia
+O design usa **Canva Sans**, fonte proprietária que não acompanha o projeto. Coloque os arquivos em `assets/fonts/` (veja o README da pasta) ou instale-a no sistema. Sem ela, é usada Montserrat, que é mais larga: títulos longos podem quebrar em mais linhas (o tamanho se ajusta automaticamente).
+
+## Limitações conhecidas
+- As cores foram amostradas dos exemplos; validar com o manual de identidade visual.
+- A decoração de hexágonos do template Curso é uma aproximação em SVG, não a arte original.
+- Os ícones do template Curso são aproximações; substitua pelos oficiais se existirem.
+- Stories: o rodapé foi elevado para respeitar a margem inferior de 230 px; ajuste se preferir colado na borda.

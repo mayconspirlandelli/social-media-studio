@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Social Media Studio — INF/UFG</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <p class="eyebrow">SOCIAL MEDIA STUDIO · INF/UFG</p>
+      <h1>Editor de publicações</h1>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="controls">
+      <div class="section">
+        <h2>Template</h2>
+        <div class="templates" id="templates"></div>
+      </div>
+      <div class="section">
+        <h2>Conteúdo</h2>
+        <div id="fields" class="section"></div>
+      </div>
+      <div class="section">
+        <div class="actions">
+          <button id="download" class="primary">Exportar PNG (formato atual)</button>
+          <button id="downloadAll" class="secondary">Exportar todos os formatos</button>
+          <button id="reset" class="secondary">Restaurar exemplo</button>
+        </div>
+        <p class="hint">A exportação gera PNG em 1080 px de largura direto no navegador. Requer internet para carregar a fonte Montserrat e o html2canvas.</p>
+      </div>
+    </aside>
+
+    <section class="preview-area">
+      <div class="preview-toolbar">
+        <div>
+          <strong>Pré-visualização</strong>
+          <select id="format" aria-label="Formato de saída"></select>
+        </div>
+        <label style="display:flex;grid-template:none;align-items:center;gap:6px;font-weight:600"><input type="checkbox" id="guides"> Guias de área segura (Stories)</label>
+      </div>
+      <div class="preview-stage" id="stage">
+        <div class="scaler" id="scaler"><article id="artboard" class="artboard" aria-label="Prévia da publicação"></article></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="assets/assets.js"></script>
+  <script src="templates.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
