@@ -8,6 +8,7 @@ Abra `index.html` em um navegador moderno. Requer internet para carregar o html2
 - Seletor de templates: **Notícia INF** (grade de 1 a 8 fotos) e **Curso / Evento INF** (foto em hexágono, QR code, horário, data, local).
 - Formatos: Feed 4:5 (1080×1350), Feed 1:1 (1080×1080) e Stories 9:16 (1080×1920), com guias de área segura para Stories.
 - Fotos com remoção e reordenação; etiqueta editável com sugestões.
+- Enquadramento por foto (inclusive a do hexágono): arraste na prévia para mover, roda do mouse para zoom, ou use os sliders. O realce de seleção não aparece no PNG.
 - Exportação PNG do formato atual ou de todos os formatos de uma vez (sempre 1080 px de largura).
 
 ## Estrutura

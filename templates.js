@@ -77,11 +77,12 @@ function photoRows(n, tall) {
   const story = { 1: [1], 2: [1, 1], 3: [1, 2], 4: [2, 2], 5: [1, 2, 2], 6: [2, 2, 2], 7: [1, 2, 2, 2], 8: [2, 2, 2, 2] };
   return (tall ? story : feed)[Math.min(Math.max(n, 1), 8)];
 }
-function photoGridHtml(urls, tall) {
-  if (!urls.length) return '<div class="empty-state"><b>ÁREA DE FOTOGRAFIAS</b><span>Adicione imagens no painel</span></div>';
-  const rows = photoRows(urls.length, tall);
+function photoGridHtml(photos, tall) {
+  if (!photos.length) return '<div class="empty-state"><b>ÁREA DE FOTOGRAFIAS</b><span>Adicione imagens no painel</span></div>';
+  const rows = photoRows(photos.length, tall);
   let i = 0;
-  return rows.map(count => `<div class="prow">${Array.from({ length: count }, () => `<div class="pcell" style="background-image:url('${urls[i++]}')"></div>`).join('')}</div>`).join('');
+  // o enquadramento (tamanho/posição do fundo) é aplicado por app.js (layoutPhotos)
+  return rows.map(count => `<div class="prow">${Array.from({ length: count }, () => { const n = i++; return `<div class="pcell" data-field="photos" data-i="${n}" style="background-image:url('${photos[n].url}')"></div>`; }).join('')}</div>`).join('');
 }
 
 const noticia = {
@@ -98,11 +99,10 @@ const noticia = {
     const art = 317;                              // altura da arte do rodapé (assets/base/rodape-noticia.png)
     const footerH = story ? 260 + art + 230 : art; // Stories: título acima da arte + margem de segurança abaixo
     const photoH = f.h - footerH;
-    const urls = (d.photos || []).map(p => p.url);
     const titleBox = story ? 'left:120px;width:840px;top:0;height:260px' : 'left:195px;width:425px;top:0;height:100%';
     return `
     <div class="t-noticia" style="background:${C.footer}">
-      <div class="photos" style="height:${photoH}px">${photoGridHtml(urls, story)}</div>
+      <div class="photos" style="height:${photoH}px">${photoGridHtml(d.photos || [], story)}</div>
       <div class="tag" style="top:${story ? 200 : 32}px">${esc(d.tag)}</div>
       <div class="footer" style="height:${footerH}px">
         <img class="art" src="${ASSETS.footerNoticia}" style="bottom:${story ? 230 : 0}px" alt="">
