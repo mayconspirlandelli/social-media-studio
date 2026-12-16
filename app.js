@@ -179,6 +179,7 @@ window.addEventListener('pointermove', e => {
   }
 });
 window.addEventListener('pointerup', () => { drag = null; });
+window.addEventListener('pointercancel', () => { drag = null; });
 artboard.addEventListener('wheel', e => {
   const cell = e.target.closest('.pcell'), hex = e.target.closest('.hex'), d = data();
   let target = null, apply = null;
@@ -300,6 +301,12 @@ function fitText() {
   artboard.querySelectorAll('[data-fit]').forEach(el => {
     const max = +el.dataset.fit; let size = parseFloat(el.style.fontSize);
     while (el.offsetHeight > max && size > 18) { size -= 1; el.style.fontSize = size + 'px'; }
+  });
+  // Curso: se o conteúdo (público-alvo, local etc.) passar do espaço disponível, reduz o bloco inteiro
+  artboard.querySelectorAll('.t-curso .content').forEach(el => {
+    el.style.transform = ''; el.style.transformOrigin = 'top left';
+    const over = el.scrollHeight - el.clientHeight;
+    if (over > 1) el.style.transform = `scale(${Math.max(.6, el.clientHeight / el.scrollHeight).toFixed(3)})`;
   });
 }
 function applyScale() {
